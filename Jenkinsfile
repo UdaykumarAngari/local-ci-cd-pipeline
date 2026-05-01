@@ -2,6 +2,11 @@ pipeline {
     agent any
 
     stages {
+        stage('Code Checkout') {
+            steps {
+                echo 'Code checkedout from GitHub...'
+            }
+        }
 
         stage('Build Docker Image') {
             steps {
@@ -32,6 +37,12 @@ pipeline {
                 minikube service node-k8s-local-service
                 '''
             }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts artifacts: '*.jar'
+            echo 'Build Completed Successfully by uday'
         }
     }
 }
